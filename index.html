@@ -48,7 +48,7 @@ function editGoal(id){let x=data().goals.find(g=>g.id===id);if(!x)return;newGoal
 function toggleGoal(id,v){let x=data().goals.find(g=>g.id===id);if(x){x.done=v;save();render()}}
 window.newGoal=newGoal;window.editGoal=editGoal;window.toggleGoal=toggleGoal;
 document.getElementById("category").innerHTML=cats.map(c=>'<option>'+c+'</option>').join("");
-document.getElementById("goalForm").onsubmit=e=>{e.preventDefault();let id=document.getElementById("goalId").value,x=data().goals.find(g=>g.id===id)||{id:crypto.randomUUID(),done:false};["title","description","category","priority","target","actual","deadline"].forEach(k=>x[k]=document.getElementById(k).value);if(!id)data().goals.push(x);save();document.getElementById("modal").classList.remove("show");render()};
+document.getElementById("goalForm").onsubmit=e=>{e.preventDefault();let id=document.getElementById("goalId").value,x=data().goals.find(g=>g.id===id)||{id:crypto.randomUUID(),done:false};["title","description","category","priority","target","actual"].forEach(k=>{const el=document.getElementById(k);x[k]=el?el.value:""});if(!id)data().goals.push(x);save();document.getElementById("modal").classList.remove("show");render()};
 function close(){document.getElementById("modal").classList.remove("show")}["close","cancel"].forEach(id=>document.getElementById(id).onclick=close);
 document.getElementById("deleteGoal").onclick=()=>{let id=document.getElementById("goalId").value;if(confirm("Удалить эту цель?")){data().goals=data().goals.filter(x=>x.id!==id);save();close();render()}};
 document.getElementById("addGoal").onclick=()=>newGoal(0);
