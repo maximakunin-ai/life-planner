@@ -29,7 +29,7 @@
 <script>
 const cats=["Работа и карьера","Спорт и физическая активность","Финансы","Личная жизнь","Семья","Здоровье","Саморазвитие и обучение","Путешествия и впечатления","Удовольствия и отдых","Хобби и интересы","Дом и личная организация","Личные проекты и новые возможности"];
 const icons=["↗","✳","＄","♡","⌂","＋","◎","⌖","☼","✧","▦","◇"];
-const key="personal-planner-v1";let db=JSON.parse(localStorage.getItem(key)||"{}");let current=new Date();current.setDate(1);let filter="all";
+const key="personal-planner-v1";let db=JSON.parse(localStorage.getItem(key)||"{}");let current=new Date(2027,0,1);let filter="all";
 function monthKey(){return current.getFullYear()+"-"+String(current.getMonth()+1).padStart(2,"0")}
 function data(){if(!db[monthKey()])db[monthKey()]={goals:[],review:{}};return db[monthKey()]}
 function save(){localStorage.setItem(key,JSON.stringify(db))}
