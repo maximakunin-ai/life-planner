@@ -30,7 +30,7 @@
 <script>
 const cats=["Работа и карьера","Спорт и физическая активность","Финансы","Личная жизнь","Семья","Здоровье","Саморазвитие и обучение","Путешествия и впечатления","Хобби и отдых","Быт","Личные проекты и новые возможности"];
 const icons=["↗","✳","＄","♡","⌂","＋","◎","⌖","☼","▦","◇"];
-const habits=["БТ","Вода","Англ","НФ","Чес","Рид","Фуд","★","Health eat","ESP","Room","Днев","Осанка / кор"];const habitKey="personal-habits-v1";let habitDB=JSON.parse(localStorage.getItem(habitKey)||"{}");const key="personal-planner-v1";let db=JSON.parse(localStorage.getItem(key)||"{}");Object.values(db).forEach(m=>(m.goals||[]).forEach(g=>{if(g.category==="Удовольствия и отдых"||g.category==="Хобби и интересы")g.category="Хобби и отдых";if(g.category==="Дом и личная организация")g.category="Быт"}));localStorage.setItem(key,JSON.stringify(db));let current=new Date(2027,0,1);let filter="all";
+const habits=["БТ","Вода","Англ","НФ","Чес","Рид","Фут","★","Health eat","ESP","Рум","Днев","Осанка / кор"];const habitKey="personal-habits-v1";let habitDB=JSON.parse(localStorage.getItem(habitKey)||"{}");const key="personal-planner-v1";let db=JSON.parse(localStorage.getItem(key)||"{}");Object.values(db).forEach(m=>(m.goals||[]).forEach(g=>{if(g.category==="Удовольствия и отдых"||g.category==="Хобби и интересы")g.category="Хобби и отдых";if(g.category==="Дом и личная организация")g.category="Быт"}));localStorage.setItem(key,JSON.stringify(db));let current=new Date(2027,0,1);let filter="all";
 function monthKey(){return current.getFullYear()+"-"+String(current.getMonth()+1).padStart(2,"0")}
 function data(){if(!db[monthKey()])db[monthKey()]={goals:[],review:{}};return db[monthKey()]}
 function save(){localStorage.setItem(key,JSON.stringify(db))}
